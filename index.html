@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/orbit-dash/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Orbit Dash - a one-tap space arcade game.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Orbit Dash">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Orbit Dash</title>
+  <script>
+    // ===== Google AdSense for the web version =====
+    // Put your AdSense publisher id here (looks like ca-pub-1234567890123456).
+    // While it still contains XXXX, web ads stay switched off.
+    var ADSENSE_CLIENT = 'ca-pub-XXXXXXXXXXXXXXXX';
+    window.orbitAds = (function () {
+      var enabled = ADSENSE_CLIENT.indexOf('XXXX') === -1;
+      window.adsbygoogle = window.adsbygoogle || [];
+      var adBreak = function (o) { window.adsbygoogle.push(o); };
+      if (enabled) {
+        var s = document.createElement('script');
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADSENSE_CLIENT;
+        // s.setAttribute('data-adbreak-test', 'on'); // uncomment to test H5 game ads
+        document.head.appendChild(s);
+        adBreak({ preloadAdBreaks: 'on', sound: 'off' }); // adConfig
+      }
+      return {
+        enabled: enabled,
+        client: ADSENSE_CLIENT,
+        interstitial: function (done) {
+          if (!enabled) { done(); return; }
+          adBreak({ type: 'next', name: 'game_over', adBreakDone: function () { done(); } });
+        },
+        reward: function (done) {
+          if (!enabled) { done(false); return; }
+          var earned = false;
+          adBreak({
+            type: 'reward', name: 'continue',
+            beforeReward: function (showAdFn) { showAdFn(); },
+            adDismissed: function () {},
+            adViewed: function () { earned = true; },
+            adBreakDone: function () { done(earned); }
+          });
+        },
+        pushBanner: function () { try { window.adsbygoogle.push({}); } catch (e) {} }
+      };
+    })();
+  </script>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
